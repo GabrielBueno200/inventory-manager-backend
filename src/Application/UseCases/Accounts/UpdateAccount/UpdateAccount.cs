@@ -1,8 +1,8 @@
 using FluentValidation;
 using InventoryManager.Application.Mapping;
+using InventoryManager.CrossCutting.Abstractions;
 using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Interfaces;
-using InventoryManager.CrossCutting.Abstractions;
 
 namespace InventoryManager.Application.UseCases.Accounts.UpdateAccount;
 

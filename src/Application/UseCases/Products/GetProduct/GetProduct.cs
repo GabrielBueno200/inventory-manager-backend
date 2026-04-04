@@ -1,6 +1,6 @@
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Interfaces;
 
 namespace InventoryManager.Application.UseCases.Products.GetProduct;

@@ -268,6 +268,15 @@ dotnet_diagnostic.CA1054.severity = suggestion
 # CA1034: Nested types should not be visible
 dotnet_diagnostic.CA1034.severity = none
 
+# CA1515: Consider making public types internal
+dotnet_diagnostic.CA1515.severity = none
+
+# CA1848: Use the LoggerMessage delegates
+dotnet_diagnostic.CA1848.severity = none
+
+# CA1031: Do not catch general exception types
+dotnet_diagnostic.CA1031.severity = suggestion
+
 [*.{cs,vb}]
 # Ensure minimum API surface is respected
 dotnet_diagnostic.BCL0001.severity = warning

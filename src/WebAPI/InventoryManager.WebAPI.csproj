@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Application\InventoryManager.Application.csproj" />
-    <ProjectReference Include="..\Infrastructure.MongoDB\InventoryManager.Infrastructure.csproj" />
+    <ProjectReference Include="..\Infrastructure.MongoDB\InventoryManager.Infrastructure.MongoDB.csproj" />
     <ProjectReference Include="..\Infrastructure.CrossCutting\InventoryManager.Infrastructure.CrossCutting.csproj" />
   </ItemGroup>
 

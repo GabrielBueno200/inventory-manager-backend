@@ -8,7 +8,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManager.Domain", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManager.Application", "src\Application\InventoryManager.Application.csproj", "{B0F37AFD-CBAE-4D2D-AF37-6AE3680392AE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManager.Infrastructure", "src\Infrastructure.MongoDB\InventoryManager.Infrastructure.csproj", "{EE6F2480-8F17-4ADF-91FF-3268C0E975E8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManager.Infrastructure.MongoDB", "src\Infrastructure.MongoDB\InventoryManager.Infrastructure.MongoDB.csproj", "{EE6F2480-8F17-4ADF-91FF-3268C0E975E8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManager.WebAPI", "src\WebAPI\InventoryManager.WebAPI.csproj", "{6A3654D7-18FB-45F9-A02B-975B01C6FDDB}"
 EndProject

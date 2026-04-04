@@ -1,18 +1,26 @@
+using InventoryManager.Application;
+using InventoryManager.Infrastructure;
+using InventoryManager.Infrastructure.Extensions;
+using InventoryManager.WebAPI.Middlewares;
+using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddControllers();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
-app.UseHttpsRedirection();
+app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
+app.MapControllers();
 
-app.Run();
-
+await app.Services.SeedAsync();
+await app.RunAsync();

@@ -2,7 +2,7 @@
 
 > **Note:** This project was built as a study in [vibe coding](https://en.wikipedia.org/wiki/Vibe_coding) with [Claude Code](https://claude.ai/code). The entire codebase — from architecture decisions to API implementation — was developed through natural-language conversation with an AI pair programmer.
 
-REST API for managing product inventory across e-commerce sub-accounts. Replaces a manual, paper-based workflow by exposing endpoints consumed by the React 19 frontend. The system tracks stock per product, registers purchase entries (_notas fiscais_) and sale exits (_baixas_), and maintains a full movement history.
+REST API for managing product inventory across e-commerce sub-accounts. Replaces a manual, paper-based workflow by exposing endpoints consumed by the [React 19 frontend](https://github.com/GabrielBueno200/inventory-manager-frontend). The system tracks stock per product, registers purchase entries (_notas fiscais_) and sale exits (_baixas_), and maintains a full movement history.
 
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp&logoColor=white)

@@ -72,15 +72,38 @@ Set the connection string in `src/WebAPI/appsettings.Development.json`:
 ```
 src/
 ├── Application/
-│   ├── Mapping/                    # Manual mapping functions (no AutoMapper)
-│   ├── UseCases/                   # One folder per use case
-│   │   └── [UseCaseName]/
+│   ├── Common/                     # Shared application types (e.g. PagedResponse<T>)
+│   ├── Mapping/                    # Output records + static mapper classes (no AutoMapper)
+│   │   ├── AccountMapper.cs        # AccountOutput record + ToOutput(Account)
+│   │   ├── ProductMapper.cs        # ProductOutput record + ToOutput(Product)
+│   │   ├── StockMovementMapper.cs  # MovementOutput record + ToOutput(StockMovement)
+│   │   └── StockParameterMapper.cs # ParameterOutput record + ToOutput(StockParameter)
+│   ├── UseCases/                   # Grouped by feature domain
+│   │   ├── Accounts/
+│   │   │   ├── ListAccounts/
+│   │   │   ├── CreateAccount/
+│   │   │   ├── UpdateAccount/
+│   │   │   └── DeleteAccount/
+│   │   ├── Products/
+│   │   │   ├── ListProducts/
+│   │   │   ├── GetProduct/
+│   │   │   ├── CreateProduct/
+│   │   │   ├── UpdateProduct/
+│   │   │   └── DeleteProduct/
+│   │   ├── Movements/
+│   │   │   ├── RegisterEntry/
+│   │   │   ├── RegisterExit/
+│   │   │   └── ListMovements/
+│   │   └── Parameters/
+│   │       ├── ListParameters/
+│   │       └── UpdateParameter/
+│   │
+│   │   Each use case folder contains:
 │   │       ├── [UseCaseName].cs            # Use case implementation
 │   │       ├── [UseCaseName]Input.cs       # Input record
-│   │       ├── [UseCaseName]Output.cs      # Output record (if needed)
 │   │       ├── [UseCaseName]Constants.cs   # Error messages, log keys, etc.
+│   │       ├── [UseCaseName]Validator.cs   # FluentValidation validator (if applicable)
 │   │       └── I[UseCaseName].cs           # Use case interface
-│   ├── Extensions/                 # Extension methods shared across use cases
 │   ├── DependencyInjection.cs      # AddApplication() extension
 │   ├── stylecop.json               # Links to root stylecop.json
 │   └── InventoryManager.Application.csproj
@@ -145,21 +168,51 @@ Each operation is encapsulated in a dedicated class that implements a co-located
 // I[UseCaseName].cs
 public interface ICreateProduct
 {
-    Task<CreateProductOutput> ExecuteAsync(CreateProductInput input, CancellationToken ct);
+    Task<Result<ProductOutput>> ExecuteAsync(CreateProductInput input, CancellationToken ct);
 }
 
 // [UseCaseName].cs
 public sealed class CreateProduct(IProductRepository repository) : ICreateProduct
 {
-    public async Task<CreateProductOutput> ExecuteAsync(CreateProductInput input, CancellationToken ct) { ... }
+    public async Task<Result<ProductOutput>> ExecuteAsync(CreateProductInput input, CancellationToken ct) { ... }
 }
 ```
 
 No MediatR. No pipeline behaviors. Controllers receive the interface via DI and call `ExecuteAsync`.
 
+Use cases are grouped by feature: `UseCases/Accounts/`, `UseCases/Products/`, `UseCases/Movements/`, `UseCases/Parameters/`.
+
 ### Manual mapping — no AutoMapper
 
-All object-to-object transformations live in `Application/Mapping/`. Each mapper is a static class with explicit `ToOutput`, `ToEntity`, `ToDocument` methods.
+All object-to-object transformations live in `Application/Mapping/`. Each mapper is a static class with an explicit `ToOutput(Entity)` method. Output records are co-located with their mapper in the same file.
+
+```csharp
+// Application/Mapping/AccountMapper.cs
+public record AccountOutput(string Id, string Name);
+
+public static class AccountMapper
+{
+    public static AccountOutput ToOutput(Account account) => new(account.Id, account.Name);
+}
+```
+
+Use cases always map via the mapper — they never construct output records inline.
+
+### Rich Domain model
+
+Domain entities own business rules. They must not be instantiatable via a public empty constructor, and must not expose public setters. All state mutation happens through explicit domain methods.
+
+```csharp
+// Correct — factory + domain method
+var product = Product.Create(name, description, accountIds);
+var movement = product.RegisterEntry(quantity, notes, now);
+
+// Wrong — anemic, mutation from outside
+var product = new Product { Name = name, Quantity = 0 };
+product.Quantity += quantity;
+```
+
+The Application layer maps inputs to domain calls and maps domain entities to outputs. It must not contain business logic (e.g. balance calculations, invariant enforcement) — that belongs in the domain.
 
 ### Repository pattern
 
@@ -312,6 +365,10 @@ Each project has a `stylecop.json` that links to the root `stylecop.json` for co
 ## What to Avoid
 
 - No business logic in controllers or `Program.cs`.
+- No business logic in the Application layer — it orchestrates, maps, and delegates; domain entities enforce rules.
+- No public setters on domain entities — use factory methods and domain behavior methods.
+- No public parameterless constructors on domain entities — use `static Create(...)` factories.
+- No inline output record construction in use cases — always call the mapper (`AccountMapper.ToOutput(entity)`).
 - No AutoMapper — manual mapping only (`Application/Mapping/`).
 - No MediatR — use direct use case interfaces.
 - No hardcoded connection strings — use `appsettings.json` + environment variables.

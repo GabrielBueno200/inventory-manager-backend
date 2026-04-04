@@ -7,6 +7,7 @@ using InventoryManager.Application.UseCases.Products.GetProduct;
 using InventoryManager.Application.UseCases.Products.ListProducts;
 using InventoryManager.Application.UseCases.Products.UpdateProduct;
 using InventoryManager.CrossCutting.Abstractions;
+using InventoryManager.WebAPI.Dtos;
 using InventoryManager.WebAPI.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
@@ -106,7 +107,3 @@ public sealed class ProductsController(
         return Ok(result);
     }
 }
-
-public record UpdateProductBody(string Name, string? Description, IEnumerable<string> AccountIds);
-public record RegisterEntryBody(int Quantity, string? Notes);
-public record RegisterExitBody(string AccountId, int Quantity, string? Notes);

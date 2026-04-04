@@ -1,5 +1,6 @@
 using InventoryManager.Application.UseCases.Parameters.ListParameters;
 using InventoryManager.Application.UseCases.Parameters.UpdateParameter;
+using InventoryManager.WebAPI.Dtos;
 using InventoryManager.WebAPI.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,4 +28,3 @@ public sealed class ParametersController(
     }
 }
 
-public record UpdateParameterBody(int? Value, string? Color);

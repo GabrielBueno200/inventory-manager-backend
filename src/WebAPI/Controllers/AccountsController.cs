@@ -3,6 +3,7 @@ using InventoryManager.Application.UseCases.Accounts.DeleteAccount;
 using InventoryManager.Application.UseCases.Accounts.ListAccounts;
 using InventoryManager.Application.UseCases.Accounts.UpdateAccount;
 using InventoryManager.CrossCutting.Abstractions;
+using InventoryManager.WebAPI.Dtos;
 using InventoryManager.WebAPI.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
@@ -51,5 +52,3 @@ public sealed class AccountsController(
         return NoContent();
     }
 }
-
-public record UpdateAccountBody(string Name);

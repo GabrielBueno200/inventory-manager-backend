@@ -188,6 +188,9 @@ dotnet_code_quality.ca1822.api_surface = private, internal
 dotnet_code_quality.ca2208.api_surface = public
 dotnet_diagnostic.CS1591.severity = suggestion
 dotnet_analyzer_diagnostic.category-Style.severity = warning
+# Enforce that namespaces match the folder structure
+dotnet_style_namespace_match_folder = true:error
+dotnet_diagnostic.IDE0130.severity = error
 # IDE2000: Avoid multiple blank lines
 dotnet_diagnostic.IDE2000.severity = error
 # IDE0200:converting extension methods to extension blocks

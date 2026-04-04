@@ -71,13 +71,22 @@ Set the connection string in `src/WebAPI/appsettings.Development.json`:
 
 ```
 src/
+├── Infrastructure.CrossCutting/    # Zero-dependency shared contracts
+│   ├── Abstractions/
+│   │   └── Result.cs               # Result<T>, ResultErrorType
+│   ├── Outputs/
+│   │   ├── AccountOutput.cs
+│   │   ├── ProductOutput.cs
+│   │   ├── MovementOutput.cs
+│   │   ├── ParameterOutput.cs
+│   │   └── PagedOutput.cs          # PagedOutput<T> (paginated list wrapper)
+│   └── InventoryManager.Infrastructure.CrossCutting.csproj
 ├── Application/
-│   ├── Common/                     # Shared application types (e.g. PagedResponse<T>)
-│   ├── Mapping/                    # Output records + static mapper classes (no AutoMapper)
-│   │   ├── AccountMapper.cs        # AccountOutput record + ToOutput(Account)
-│   │   ├── ProductMapper.cs        # ProductOutput record + ToOutput(Product)
-│   │   ├── StockMovementMapper.cs  # MovementOutput record + ToOutput(StockMovement)
-│   │   └── StockParameterMapper.cs # ParameterOutput record + ToOutput(StockParameter)
+│   ├── Mapping/                    # Static mapper classes only — no output record definitions
+│   │   ├── AccountMapper.cs        # ToOutput(Account) → AccountOutput
+│   │   ├── ProductMapper.cs        # ToOutput(Product) → ProductOutput
+│   │   ├── StockMovementMapper.cs  # ToOutput(StockMovement) → MovementOutput
+│   │   └── StockParameterMapper.cs # ToOutput(StockParameter) → ParameterOutput
 │   ├── UseCases/                   # Grouped by feature domain
 │   │   ├── Accounts/
 │   │   │   ├── ListAccounts/
@@ -151,14 +160,15 @@ stylecop.json       # Root StyleCop configuration
 ### Clean Architecture — Dependency rule
 
 ```
-Domain  ←  Application  ←  Infrastructure.MongoDB
-                         ←  WebAPI
+CrossCutting  ←  Domain  ←  Application  ←  Infrastructure.MongoDB
+CrossCutting             ←               ←  WebAPI
 ```
 
-- **Domain** has zero external NuGet dependencies.
-- **Application** depends only on Domain.
+- **Infrastructure.CrossCutting** has **zero** project or NuGet dependencies. It contains shared contracts (output records, `Result<T>`, `PagedOutput<T>`) that any layer can reference without creating a circular dependency.
+- **Domain** has zero external NuGet dependencies. Depends on nothing.
+- **Application** depends on Domain and CrossCutting.
 - **Infrastructure.MongoDB** depends on Domain (implements its interfaces).
-- **WebAPI** depends on Application and Infrastructure (wires everything together).
+- **WebAPI** depends on Application, Infrastructure.MongoDB, and CrossCutting.
 
 ### Use Case pattern (not CQRS/MediatR)
 

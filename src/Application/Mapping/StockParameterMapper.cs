@@ -5,6 +5,9 @@ namespace InventoryManager.Application.Mapping;
 
 public static class StockParameterMapper
 {
-    public static ParameterOutput ToOutput(StockParameter parameter) =>
-        new(parameter.Id, parameter.Name, parameter.Value, parameter.Color);
+    extension(StockParameter parameter)
+    {
+        public ParameterOutput ToOutput() =>
+            new(parameter.Id, parameter.Name, parameter.Value, parameter.Color);
+    }
 }

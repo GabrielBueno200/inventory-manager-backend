@@ -1,5 +1,5 @@
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Application.Mapping;
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Enums;
 using InventoryManager.Domain.Interfaces;
 
@@ -19,7 +19,7 @@ public sealed class ListMovements(IStockMovementRepository repository) : IListMo
             _ => null,
         };
 
-        var (items, total) = await repository.GetByProductIdAsync(
+        var paged = await repository.GetByProductIdAsync(
             input.ProductId,
             input.From,
             input.To,
@@ -31,13 +31,11 @@ public sealed class ListMovements(IStockMovementRepository repository) : IListMo
             pageSize,
             ct);
 
-        var totalPages = (int)Math.Ceiling(total / (double)pageSize);
-
         return new PagedOutput<MovementOutput>(
-            items.Select(StockMovementMapper.ToOutput),
-            page,
-            pageSize,
-            total,
-            totalPages);
+            paged.Data.Select(m => m.ToOutput()),
+            paged.Page,
+            paged.PageSize,
+            paged.Total,
+            paged.TotalPages);
     }
 }

@@ -24,6 +24,6 @@ public sealed class UpdateAccount(IAccountRepository repository, IValidator<Upda
 
         account.UpdateName(input.Name);
         var updated = await repository.UpdateAsync(account, ct);
-        return Result<AccountOutput>.Success(AccountMapper.ToOutput(updated));
+        return Result<AccountOutput>.Success(updated.ToOutput());
     }
 }

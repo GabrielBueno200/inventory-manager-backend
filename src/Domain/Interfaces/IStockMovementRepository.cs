@@ -1,3 +1,4 @@
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Enums;
 
@@ -5,7 +6,7 @@ namespace InventoryManager.Domain.Interfaces;
 
 public interface IStockMovementRepository
 {
-    Task<(IEnumerable<StockMovement> Items, int Total)> GetByProductIdAsync(
+    Task<PagedOutput<StockMovement>> GetByProductIdAsync(
         string productId,
         DateTime? from,
         DateTime? to,

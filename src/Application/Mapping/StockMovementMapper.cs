@@ -6,15 +6,18 @@ namespace InventoryManager.Application.Mapping;
 
 public static class StockMovementMapper
 {
-    public static MovementOutput ToOutput(StockMovement movement) =>
-        new(
-            movement.Id,
-            movement.ProductId,
-            movement.AccountId,
-            movement.Type == MovementType.Entry ? "entry" : "exit",
-            movement.Quantity,
-            movement.Notes,
-            movement.CreatedAt,
-            movement.PreviousBalance,
-            movement.ResultingBalance);
+    extension(StockMovement movement)
+    {
+        public MovementOutput ToOutput() =>
+            new(
+                movement.Id,
+                movement.ProductId,
+                movement.AccountId,
+                movement.Type == MovementType.Entry ? "entry" : "exit",
+                movement.Quantity,
+                movement.Notes,
+                movement.CreatedAt,
+                movement.PreviousBalance,
+                movement.ResultingBalance);
+    }
 }

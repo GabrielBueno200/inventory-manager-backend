@@ -30,6 +30,6 @@ public sealed class RegisterExit(
         var created = await movementRepository.AddAsync(movement, ct);
         await productRepository.UpdateAsync(product, ct);
 
-        return Result<MovementOutput>.Success(StockMovementMapper.ToOutput(created));
+        return Result<MovementOutput>.Success(created.ToOutput());
     }
 }

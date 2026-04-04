@@ -5,5 +5,8 @@ namespace InventoryManager.Application.Mapping;
 
 public static class AccountMapper
 {
-    public static AccountOutput ToOutput(Account account) => new(account.Id, account.Name);
+    extension(Account account)
+    {
+        public AccountOutput ToOutput() => new(account.Id, account.Name);
+    }
 }

@@ -10,6 +10,6 @@ public sealed class ListParameters(IStockParameterRepository repository) : IList
     public async Task<IEnumerable<ParameterOutput>> ExecuteAsync(CancellationToken ct)
     {
         var parameters = await repository.GetAllAsync(ct);
-        return parameters.Select(StockParameterMapper.ToOutput);
+        return parameters.Select(p => p.ToOutput());
     }
 }

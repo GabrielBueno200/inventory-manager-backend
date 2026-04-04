@@ -19,6 +19,6 @@ public sealed class CreateAccount(IAccountRepository repository, IValidator<Crea
 
         var account = Account.Create(input.Name);
         var created = await repository.AddAsync(account, ct);
-        return Result<AccountOutput>.Success(AccountMapper.ToOutput(created));
+        return Result<AccountOutput>.Success(created.ToOutput());
     }
 }

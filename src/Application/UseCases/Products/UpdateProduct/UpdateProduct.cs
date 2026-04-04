@@ -24,6 +24,6 @@ public sealed class UpdateProduct(IProductRepository repository, IValidator<Upda
 
         product.UpdateDetails(input.Name, input.Description, input.AccountIds);
         var updated = await repository.UpdateAsync(product, ct);
-        return Result<ProductOutput>.Success(ProductMapper.ToOutput(updated));
+        return Result<ProductOutput>.Success(updated.ToOutput());
     }
 }

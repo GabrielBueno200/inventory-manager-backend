@@ -19,6 +19,6 @@ public sealed class CreateProduct(IProductRepository repository, IValidator<Crea
 
         var product = Product.Create(input.Name, input.Description, input.AccountIds);
         var created = await repository.AddAsync(product, ct);
-        return Result<ProductOutput>.Success(ProductMapper.ToOutput(created));
+        return Result<ProductOutput>.Success(created.ToOutput());
     }
 }

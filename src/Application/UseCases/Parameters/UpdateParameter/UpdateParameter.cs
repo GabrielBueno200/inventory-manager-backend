@@ -35,6 +35,6 @@ public sealed class UpdateParameter(IStockParameterRepository repository, IValid
         }
 
         var updated = await repository.UpdateAsync(parameter, ct);
-        return Result<ParameterOutput>.Success(StockParameterMapper.ToOutput(updated));
+        return Result<ParameterOutput>.Success(updated.ToOutput());
     }
 }

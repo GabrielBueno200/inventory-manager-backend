@@ -15,6 +15,6 @@ public sealed class GetProduct(IProductRepository repository) : IGetProduct
             return Result<ProductOutput>.NotFound(GetProductConstants.NotFound);
         }
 
-        return Result<ProductOutput>.Success(ProductMapper.ToOutput(product));
+        return Result<ProductOutput>.Success(product.ToOutput());
     }
 }

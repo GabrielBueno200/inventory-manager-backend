@@ -120,7 +120,7 @@ src/
 │   ├── Extensions/                 # Infrastructure-level extension methods
 │   ├── DependencyInjection.cs      # AddInfrastructure() extension
 │   ├── stylecop.json
-│   └── InventoryManager.Infrastructure.csproj
+│   └── InventoryManager.Infrastructure.MongoDB.csproj
 ├── Infrastructure.CrossCutting/    # Zero-dependency shared contracts
 │   ├── Abstractions/
 │   │   └── Result.cs               # Result<T>, ResultErrorType

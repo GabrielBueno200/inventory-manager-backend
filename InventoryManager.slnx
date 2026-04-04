@@ -9,6 +9,7 @@
     <File Path=".gitignore" />
     <File Path="CLAUDE.md" />
     <File Path="Directory.Build.props" />
+    <File Path="Dockerfile" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Application/InventoryManager.Application.csproj" />

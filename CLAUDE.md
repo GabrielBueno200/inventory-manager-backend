@@ -58,7 +58,7 @@ Set the connection string in `src/WebAPI/appsettings.Development.json`:
 | Layer | Technology |
 |---|---|
 | Framework | .NET 10 / ASP.NET Core 10 |
-| Language | C# 13 |
+| Language | C# 14 |
 | Database | MongoDB (official `MongoDB.Driver`) |
 | Validation | FluentValidation |
 | API documentation | Scalar (OpenAPI / Swagger) |
@@ -213,8 +213,8 @@ Use cases always map via the mapper — they never construct output records inli
 Domain entities own business rules. They must not be instantiatable via a public empty constructor, and must not expose public setters. All state mutation happens through explicit domain methods.
 
 ```csharp
-// Correct — factory + domain method
-var product = Product.Create(name, description, accountIds);
+// Correct — constructor with required args + domain method
+var product = new Product(name, description, accountIds);
 var movement = product.RegisterEntry(quantity, notes, now);
 
 // Wrong — anemic, mutation from outside
@@ -377,7 +377,7 @@ Each project has a `stylecop.json` that links to the root `stylecop.json` for co
 - No business logic in controllers or `Program.cs`.
 - No business logic in the Application layer — it orchestrates, maps, and delegates; domain entities enforce rules.
 - No public setters on domain entities — use factory methods and domain behavior methods.
-- No public parameterless constructors on domain entities — use `static Create(...)` factories.
+- No public parameterless constructors on domain entities — use constructors with all required attributes.
 - No inline output record construction in use cases — always call the mapper (`AccountMapper.ToOutput(entity)`).
 - No AutoMapper — manual mapping only (`Application/Mapping/`).
 - No MediatR — use direct use case interfaces.

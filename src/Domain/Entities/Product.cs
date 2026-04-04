@@ -7,6 +7,14 @@ public sealed class Product
     // Used by the infrastructure layer (MongoDB deserialization) via reflection.
     private Product() { }
 
+    public Product(string name, string? description, IEnumerable<string> accountIds)
+    {
+        Name = name;
+        Description = description;
+        AccountIds = accountIds;
+        Quantity = 0;
+    }
+
     public string Id { get; private set; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
     public string? Description { get; private set; }
@@ -15,15 +23,6 @@ public sealed class Product
     public IEnumerable<string> AccountIds { get; private set; } = [];
     public DateTime? LastEntryAt { get; private set; }
     public DateTime? LastExitAt { get; private set; }
-
-    public static Product Create(string name, string? description, IEnumerable<string> accountIds) =>
-        new()
-        {
-            Name = name,
-            Description = description,
-            Quantity = 0,
-            AccountIds = accountIds,
-        };
 
     public void UpdateDetails(string name, string? description, IEnumerable<string> accountIds)
     {
@@ -43,7 +42,7 @@ public sealed class Product
         Quantity = resultingBalance;
         LastEntryAt = now;
 
-        return StockMovement.Create(
+        return new StockMovement(
             Id,
             accountId: "manual",
             MovementType.Entry,
@@ -66,7 +65,7 @@ public sealed class Product
         Quantity = resultingBalance;
         LastExitAt = now;
 
-        return StockMovement.Create(
+        return new StockMovement(
             Id,
             accountId,
             MovementType.Exit,

@@ -1,7 +1,7 @@
 using FluentValidation;
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Interfaces;
 
@@ -17,7 +17,7 @@ public sealed class CreateProduct(IProductRepository repository, IValidator<Crea
             return Result<ProductOutput>.ValidationError(validation.Errors[0].ErrorMessage);
         }
 
-        var product = Product.Create(input.Name, input.Description, input.AccountIds);
+        var product = new Product(input.Name, input.Description, input.AccountIds);
         var created = await repository.AddAsync(product, ct);
         return Result<ProductOutput>.Success(created.ToOutput());
     }

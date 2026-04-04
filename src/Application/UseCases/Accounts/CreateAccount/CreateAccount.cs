@@ -1,7 +1,7 @@
 using FluentValidation;
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Interfaces;
 
@@ -17,7 +17,7 @@ public sealed class CreateAccount(IAccountRepository repository, IValidator<Crea
             return Result<AccountOutput>.ValidationError(validation.Errors[0].ErrorMessage);
         }
 
-        var account = Account.Create(input.Name);
+        var account = new Account(input.Name);
         var created = await repository.AddAsync(account, ct);
         return Result<AccountOutput>.Success(created.ToOutput());
     }

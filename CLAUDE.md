@@ -71,16 +71,6 @@ Set the connection string in `src/WebAPI/appsettings.Development.json`:
 
 ```
 src/
-├── Infrastructure.CrossCutting/    # Zero-dependency shared contracts
-│   ├── Abstractions/
-│   │   └── Result.cs               # Result<T>, ResultErrorType
-│   ├── Outputs/
-│   │   ├── AccountOutput.cs
-│   │   ├── ProductOutput.cs
-│   │   ├── MovementOutput.cs
-│   │   ├── ParameterOutput.cs
-│   │   └── PagedOutput.cs          # PagedOutput<T> (paginated list wrapper)
-│   └── InventoryManager.Infrastructure.CrossCutting.csproj
 ├── Application/
 │   ├── Mapping/                    # Static mapper classes only — no output record definitions
 │   │   ├── AccountMapper.cs        # ToOutput(Account) → AccountOutput
@@ -131,6 +121,16 @@ src/
 │   ├── DependencyInjection.cs      # AddInfrastructure() extension
 │   ├── stylecop.json
 │   └── InventoryManager.Infrastructure.csproj
+├── Infrastructure.CrossCutting/    # Zero-dependency shared contracts
+│   ├── Abstractions/
+│   │   └── Result.cs               # Result<T>, ResultErrorType
+│   ├── Outputs/
+│   │   ├── AccountOutput.cs
+│   │   ├── ProductOutput.cs
+│   │   ├── MovementOutput.cs
+│   │   ├── ParameterOutput.cs
+│   │   └── PagedOutput.cs          # PagedOutput<T> (paginated list wrapper)
+│   └── InventoryManager.Infrastructure.CrossCutting.csproj
 ├── WebAPI/
 │   ├── Controllers/                # Thin API controllers — no business logic
 │   ├── Extensions/

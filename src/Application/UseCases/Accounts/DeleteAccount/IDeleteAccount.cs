@@ -1,7 +1,6 @@
-namespace InventoryManager.Application.UseCases.Accounts.DeleteAccount;
-
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
+
+namespace InventoryManager.Application.UseCases.Accounts.DeleteAccount;
 
 public interface IDeleteAccount
 {

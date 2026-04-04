@@ -1,6 +1,7 @@
-namespace InventoryManager.Application.Mapping;
 
 using InventoryManager.Domain.Entities;
+
+namespace InventoryManager.Application.Mapping;
 
 public record ProductOutput(
     string Id,
@@ -8,7 +9,7 @@ public record ProductOutput(
     string? Description,
     string? ImageUrl,
     int Quantity,
-    IReadOnlyList<string> AccountIds,
+    IEnumerable<string> AccountIds,
     DateTime? LastEntryAt,
     DateTime? LastExitAt);
 

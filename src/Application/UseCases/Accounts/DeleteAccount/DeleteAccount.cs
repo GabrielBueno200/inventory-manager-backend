@@ -1,8 +1,7 @@
-namespace InventoryManager.Application.UseCases.Accounts.DeleteAccount;
-
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Interfaces;
 using InventoryManager.CrossCutting.Abstractions;
+
+namespace InventoryManager.Application.UseCases.Accounts.DeleteAccount;
 
 public sealed class DeleteAccount(IAccountRepository repository) : IDeleteAccount
 {
@@ -10,7 +9,9 @@ public sealed class DeleteAccount(IAccountRepository repository) : IDeleteAccoun
     {
         var account = await repository.GetByIdAsync(id, ct);
         if (account is null)
+        {
             return Result<bool>.NotFound(DeleteAccountConstants.NotFound);
+        }
 
         await repository.DeleteAsync(id, ct);
         return Result<bool>.Success(true);

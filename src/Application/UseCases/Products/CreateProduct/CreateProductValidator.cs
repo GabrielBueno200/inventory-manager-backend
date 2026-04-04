@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Products.CreateProduct;
-
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Products.CreateProduct;
 
 public sealed class CreateProductValidator : AbstractValidator<CreateProductInput>
 {

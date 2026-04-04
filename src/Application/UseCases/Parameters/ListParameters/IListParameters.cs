@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Parameters.ListParameters;
-
 using InventoryManager.Application.Mapping;
+
+namespace InventoryManager.Application.UseCases.Parameters.ListParameters;
 
 public interface IListParameters
 {

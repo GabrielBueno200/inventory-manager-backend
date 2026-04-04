@@ -1,7 +1,8 @@
-namespace InventoryManager.Application.UseCases.Parameters.UpdateParameter;
 
 using System.Text.RegularExpressions;
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Parameters.UpdateParameter;
 
 public sealed class UpdateParameterValidator : AbstractValidator<UpdateParameterInput>
 {

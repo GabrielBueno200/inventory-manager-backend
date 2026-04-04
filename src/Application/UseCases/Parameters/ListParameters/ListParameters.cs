@@ -1,7 +1,8 @@
-namespace InventoryManager.Application.UseCases.Parameters.ListParameters;
 
 using InventoryManager.Application.Mapping;
 using InventoryManager.Domain.Interfaces;
+
+namespace InventoryManager.Application.UseCases.Parameters.ListParameters;
 
 public sealed class ListParameters(IStockParameterRepository repository) : IListParameters
 {

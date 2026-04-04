@@ -6,3 +6,4 @@ public record PagedOutput<T>(
     int PageSize,
     int Total,
     int TotalPages);
+

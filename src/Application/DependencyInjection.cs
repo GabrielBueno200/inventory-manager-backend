@@ -1,5 +1,3 @@
-namespace InventoryManager.Application;
-
 using FluentValidation;
 using InventoryManager.Application.UseCases.Accounts.CreateAccount;
 using InventoryManager.Application.UseCases.Accounts.DeleteAccount;
@@ -17,30 +15,35 @@ using InventoryManager.Application.UseCases.Products.ListProducts;
 using InventoryManager.Application.UseCases.Products.UpdateProduct;
 using Microsoft.Extensions.DependencyInjection;
 
+namespace InventoryManager.Application;
+
 public static class DependencyInjection
 {
-    public static IServiceCollection AddApplication(this IServiceCollection services)
+    extension(IServiceCollection services)
     {
-        services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
+        public IServiceCollection AddApplication()
+        {
+            services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
 
-        services.AddScoped<IListAccounts, ListAccounts>();
-        services.AddScoped<ICreateAccount, CreateAccount>();
-        services.AddScoped<IUpdateAccount, UpdateAccount>();
-        services.AddScoped<IDeleteAccount, DeleteAccount>();
+            services.AddScoped<IListAccounts, ListAccounts>();
+            services.AddScoped<ICreateAccount, CreateAccount>();
+            services.AddScoped<IUpdateAccount, UpdateAccount>();
+            services.AddScoped<IDeleteAccount, DeleteAccount>();
 
-        services.AddScoped<IListProducts, ListProducts>();
-        services.AddScoped<IGetProduct, GetProduct>();
-        services.AddScoped<ICreateProduct, CreateProduct>();
-        services.AddScoped<IUpdateProduct, UpdateProduct>();
-        services.AddScoped<IDeleteProduct, DeleteProduct>();
+            services.AddScoped<IListProducts, ListProducts>();
+            services.AddScoped<IGetProduct, GetProduct>();
+            services.AddScoped<ICreateProduct, CreateProduct>();
+            services.AddScoped<IUpdateProduct, UpdateProduct>();
+            services.AddScoped<IDeleteProduct, DeleteProduct>();
 
-        services.AddScoped<IRegisterEntry, RegisterEntry>();
-        services.AddScoped<IRegisterExit, RegisterExit>();
-        services.AddScoped<IListMovements, ListMovements>();
+            services.AddScoped<IRegisterEntry, RegisterEntry>();
+            services.AddScoped<IRegisterExit, RegisterExit>();
+            services.AddScoped<IListMovements, ListMovements>();
 
-        services.AddScoped<IListParameters, ListParameters>();
-        services.AddScoped<IUpdateParameter, UpdateParameter>();
+            services.AddScoped<IListParameters, ListParameters>();
+            services.AddScoped<IUpdateParameter, UpdateParameter>();
 
-        return services;
+            return services;
+        }
     }
 }

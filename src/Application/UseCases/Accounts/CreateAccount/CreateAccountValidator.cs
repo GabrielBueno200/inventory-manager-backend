@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Accounts.CreateAccount;
-
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Accounts.CreateAccount;
 
 public sealed class CreateAccountValidator : AbstractValidator<CreateAccountInput>
 {

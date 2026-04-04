@@ -1,6 +1,6 @@
-namespace InventoryManager.Domain.Entities;
-
 using InventoryManager.Domain.Enums;
+
+namespace InventoryManager.Domain.Entities;
 
 public sealed class Product
 {
@@ -12,11 +12,11 @@ public sealed class Product
     public string? Description { get; private set; }
     public string? ImageUrl { get; private set; }
     public int Quantity { get; private set; }
-    public IReadOnlyList<string> AccountIds { get; private set; } = [];
+    public IEnumerable<string> AccountIds { get; private set; } = [];
     public DateTime? LastEntryAt { get; private set; }
     public DateTime? LastExitAt { get; private set; }
 
-    public static Product Create(string name, string? description, IReadOnlyList<string> accountIds) =>
+    public static Product Create(string name, string? description, IEnumerable<string> accountIds) =>
         new()
         {
             Name = name,
@@ -25,7 +25,7 @@ public sealed class Product
             AccountIds = accountIds,
         };
 
-    public void UpdateDetails(string name, string? description, IReadOnlyList<string> accountIds)
+    public void UpdateDetails(string name, string? description, IEnumerable<string> accountIds)
     {
         Name = name;
         Description = description;

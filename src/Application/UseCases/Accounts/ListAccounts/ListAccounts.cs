@@ -1,7 +1,7 @@
-namespace InventoryManager.Application.UseCases.Accounts.ListAccounts;
-
 using InventoryManager.Application.Mapping;
 using InventoryManager.Domain.Interfaces;
+
+namespace InventoryManager.Application.UseCases.Accounts.ListAccounts;
 
 public sealed class ListAccounts(IAccountRepository repository) : IListAccounts
 {

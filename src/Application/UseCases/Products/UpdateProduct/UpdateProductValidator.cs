@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Products.UpdateProduct;
-
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Products.UpdateProduct;
 
 public sealed class UpdateProductValidator : AbstractValidator<UpdateProductInput>
 {

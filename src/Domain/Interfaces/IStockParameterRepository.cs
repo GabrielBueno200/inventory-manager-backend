@@ -1,6 +1,7 @@
-namespace InventoryManager.Domain.Interfaces;
 
 using InventoryManager.Domain.Entities;
+
+namespace InventoryManager.Domain.Interfaces;
 
 public interface IStockParameterRepository
 {

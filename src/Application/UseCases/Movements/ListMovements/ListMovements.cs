@@ -1,9 +1,9 @@
-namespace InventoryManager.Application.UseCases.Movements.ListMovements;
-
 using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Application.Mapping;
 using InventoryManager.Domain.Enums;
 using InventoryManager.Domain.Interfaces;
+
+namespace InventoryManager.Application.UseCases.Movements.ListMovements;
 
 public sealed class ListMovements(IStockMovementRepository repository) : IListMovements
 {
@@ -12,10 +12,10 @@ public sealed class ListMovements(IStockMovementRepository repository) : IListMo
         var page = Math.Max(1, input.Page);
         var pageSize = Math.Max(1, input.PageSize);
 
-        MovementType? movementType = input.Type?.ToLower() switch
+        MovementType? movementType = input.Type?.ToUpperInvariant() switch
         {
-            "entry" => MovementType.Entry,
-            "exit" => MovementType.Exit,
+            "ENTRY" => MovementType.Entry,
+            "EXIT" => MovementType.Exit,
             _ => null,
         };
 

@@ -1,6 +1,7 @@
-namespace InventoryManager.Application.UseCases.Movements.RegisterExit;
 
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Movements.RegisterExit;
 
 public sealed class RegisterExitValidator : AbstractValidator<RegisterExitInput>
 {

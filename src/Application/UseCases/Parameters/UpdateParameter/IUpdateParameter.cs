@@ -1,8 +1,7 @@
-namespace InventoryManager.Application.UseCases.Parameters.UpdateParameter;
-
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
+
+namespace InventoryManager.Application.UseCases.Parameters.UpdateParameter;
 
 public interface IUpdateParameter
 {

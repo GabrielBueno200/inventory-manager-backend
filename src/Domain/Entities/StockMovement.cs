@@ -1,6 +1,6 @@
-namespace InventoryManager.Domain.Entities;
-
 using InventoryManager.Domain.Enums;
+
+namespace InventoryManager.Domain.Entities;
 
 public sealed class StockMovement
 {

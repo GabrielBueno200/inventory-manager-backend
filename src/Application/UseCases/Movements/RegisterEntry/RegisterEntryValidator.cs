@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Movements.RegisterEntry;
-
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Movements.RegisterEntry;
 
 public sealed class RegisterEntryValidator : AbstractValidator<RegisterEntryInput>
 {

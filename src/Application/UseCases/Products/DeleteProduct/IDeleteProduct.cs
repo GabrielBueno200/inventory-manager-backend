@@ -1,8 +1,6 @@
-namespace InventoryManager.Application.UseCases.Products.DeleteProduct;
+using InventoryManager.CrossCutting.Abstractions;
 
-using InventoryManager.CrossCutting.Outputs;
-using InventoryManager.CrossCutting.Abstractions;
-using InventoryManager.CrossCutting.Abstractions;
+namespace InventoryManager.Application.UseCases.Products.DeleteProduct;
 
 public interface IDeleteProduct
 {

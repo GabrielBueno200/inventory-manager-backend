@@ -1,7 +1,7 @@
-namespace InventoryManager.Application.UseCases.Products.ListProducts;
-
 using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Application.Mapping;
+
+namespace InventoryManager.Application.UseCases.Products.ListProducts;
 
 public interface IListProducts
 {

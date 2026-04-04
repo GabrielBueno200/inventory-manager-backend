@@ -1,8 +1,7 @@
-namespace InventoryManager.Application.UseCases.Accounts.CreateAccount;
-
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
+
+namespace InventoryManager.Application.UseCases.Accounts.CreateAccount;
 
 public interface ICreateAccount
 {

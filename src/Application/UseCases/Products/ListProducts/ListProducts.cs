@@ -1,9 +1,9 @@
-namespace InventoryManager.Application.UseCases.Products.ListProducts;
-
 using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Application.Mapping;
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Interfaces;
+
+namespace InventoryManager.Application.UseCases.Products.ListProducts;
 
 public sealed class ListProducts(IProductRepository productRepository, IStockParameterRepository parameterRepository) : IListProducts
 {

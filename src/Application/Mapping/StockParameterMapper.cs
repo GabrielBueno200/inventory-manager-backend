@@ -1,6 +1,7 @@
-namespace InventoryManager.Application.Mapping;
 
 using InventoryManager.Domain.Entities;
+
+namespace InventoryManager.Application.Mapping;
 
 public record ParameterOutput(string Id, string Name, int Value, string Color);
 

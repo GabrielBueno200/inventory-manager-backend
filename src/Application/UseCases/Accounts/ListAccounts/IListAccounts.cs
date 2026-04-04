@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Accounts.ListAccounts;
-
 using InventoryManager.Application.Mapping;
+
+namespace InventoryManager.Application.UseCases.Accounts.ListAccounts;
 
 public interface IListAccounts
 {

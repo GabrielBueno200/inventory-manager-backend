@@ -1,6 +1,7 @@
-namespace InventoryManager.Application.Mapping;
 
 using InventoryManager.Domain.Entities;
+
+namespace InventoryManager.Application.Mapping;
 
 public record AccountOutput(string Id, string Name);
 

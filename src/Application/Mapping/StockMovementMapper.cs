@@ -1,7 +1,8 @@
-namespace InventoryManager.Application.Mapping;
 
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Enums;
+
+namespace InventoryManager.Application.Mapping;
 
 public record MovementOutput(
     string Id,

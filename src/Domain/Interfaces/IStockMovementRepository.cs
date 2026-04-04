@@ -1,7 +1,7 @@
-namespace InventoryManager.Domain.Interfaces;
-
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Enums;
+
+namespace InventoryManager.Domain.Interfaces;
 
 public interface IStockMovementRepository
 {

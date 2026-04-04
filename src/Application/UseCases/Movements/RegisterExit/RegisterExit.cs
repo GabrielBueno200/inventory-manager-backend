@@ -1,10 +1,9 @@
-namespace InventoryManager.Application.UseCases.Movements.RegisterExit;
-
 using FluentValidation;
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
 using InventoryManager.Domain.Interfaces;
+
+namespace InventoryManager.Application.UseCases.Movements.RegisterExit;
 
 public sealed class RegisterExit(
     IProductRepository productRepository,
@@ -15,11 +14,15 @@ public sealed class RegisterExit(
     {
         var validation = await validator.ValidateAsync(input, ct);
         if (!validation.IsValid)
+        {
             return Result<MovementOutput>.ValidationError(validation.Errors[0].ErrorMessage);
+        }
 
         var product = await productRepository.GetByIdAsync(input.ProductId, ct);
         if (product is null)
+        {
             return Result<MovementOutput>.NotFound(RegisterExitConstants.ProductNotFound);
+        }
 
         var movement = product.RegisterExit(input.AccountId, input.Quantity, input.Notes, DateTime.UtcNow);
 

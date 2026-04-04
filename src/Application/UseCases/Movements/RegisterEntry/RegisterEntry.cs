@@ -1,10 +1,9 @@
-namespace InventoryManager.Application.UseCases.Movements.RegisterEntry;
-
 using FluentValidation;
 using InventoryManager.Application.Mapping;
-using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
 using InventoryManager.Domain.Interfaces;
+
+namespace InventoryManager.Application.UseCases.Movements.RegisterEntry;
 
 public sealed class RegisterEntry(
     IProductRepository productRepository,
@@ -15,11 +14,15 @@ public sealed class RegisterEntry(
     {
         var validation = await validator.ValidateAsync(input, ct);
         if (!validation.IsValid)
+        {
             return Result<MovementOutput>.ValidationError(validation.Errors[0].ErrorMessage);
+        }
 
         var product = await productRepository.GetByIdAsync(input.ProductId, ct);
         if (product is null)
+        {
             return Result<MovementOutput>.NotFound(RegisterEntryConstants.ProductNotFound);
+        }
 
         var movement = product.RegisterEntry(input.Quantity, input.Notes, DateTime.UtcNow);
 

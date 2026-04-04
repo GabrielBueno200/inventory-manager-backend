@@ -1,6 +1,6 @@
-namespace InventoryManager.Application.UseCases.Accounts.UpdateAccount;
-
 using FluentValidation;
+
+namespace InventoryManager.Application.UseCases.Accounts.UpdateAccount;
 
 public sealed class UpdateAccountValidator : AbstractValidator<UpdateAccountInput>
 {

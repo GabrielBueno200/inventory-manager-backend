@@ -127,7 +127,7 @@ flowchart LR
         UC9(Delete Product)
     end
 
-    subgraph Stock Movements
+    subgraph Movements["Stock Movements"]
         UC10(Register Entry)
         UC11(Register Exit)
         UC12(List Movements)
@@ -158,7 +158,7 @@ flowchart LR
 
     System -. "HTTP requests" .-> Accounts
     System -. "HTTP requests" .-> Products
-    System -. "HTTP requests" .-> Stock Movements
+    System -. "HTTP requests" .-> Movements
     System -. "HTTP requests" .-> Parameters
 ```
 

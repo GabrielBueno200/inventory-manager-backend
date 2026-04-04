@@ -1,7 +1,7 @@
-namespace InventoryManager.Application.Mapping;
-
 using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Entities;
+
+namespace InventoryManager.Application.Mapping;
 
 public static class AccountMapper
 {

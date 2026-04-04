@@ -1,8 +1,8 @@
-namespace InventoryManager.Application.Mapping;
-
 using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Entities;
 using InventoryManager.Domain.Enums;
+
+namespace InventoryManager.Application.Mapping;
 
 public static class StockMovementMapper
 {

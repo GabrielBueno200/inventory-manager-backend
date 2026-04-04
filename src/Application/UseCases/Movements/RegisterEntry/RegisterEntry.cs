@@ -1,5 +1,6 @@
 using FluentValidation;
 using InventoryManager.Application.Mapping;
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.CrossCutting.Abstractions;
 using InventoryManager.Domain.Interfaces;
 

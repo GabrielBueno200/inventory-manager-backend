@@ -1,5 +1,6 @@
 
 using InventoryManager.Application.Mapping;
+using InventoryManager.CrossCutting.Outputs;
 using InventoryManager.Domain.Interfaces;
 
 namespace InventoryManager.Application.UseCases.Parameters.ListParameters;

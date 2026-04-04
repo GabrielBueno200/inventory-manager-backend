@@ -2,25 +2,14 @@ using InventoryManager.Domain.Enums;
 
 namespace InventoryManager.Domain.Entities;
 
-public sealed class Product
+public sealed class Product(string name, string? description, IEnumerable<string> accountIds)
 {
-    // Used by the infrastructure layer (MongoDB deserialization) via reflection.
-    private Product() { }
-
-    public Product(string name, string? description, IEnumerable<string> accountIds)
-    {
-        Name = name;
-        Description = description;
-        AccountIds = accountIds;
-        Quantity = 0;
-    }
-
     public string Id { get; private set; } = string.Empty;
-    public string Name { get; private set; } = string.Empty;
-    public string? Description { get; private set; }
+    public string Name { get; private set; } = name;
+    public string? Description { get; private set; } = description;
     public string? ImageUrl { get; private set; }
     public int Quantity { get; private set; }
-    public IEnumerable<string> AccountIds { get; private set; } = [];
+    public IEnumerable<string> AccountIds { get; private set; } = accountIds;
     public DateTime? LastEntryAt { get; private set; }
     public DateTime? LastExitAt { get; private set; }
 
@@ -75,7 +64,4 @@ public sealed class Product
             previousBalance,
             resultingBalance);
     }
-
-    // Called exclusively by the infrastructure layer to rehydrate a persisted entity.
-    internal void SetId(string id) => Id = id;
 }

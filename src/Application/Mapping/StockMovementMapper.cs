@@ -1,19 +1,8 @@
-
-using InventoryManager.Domain.Entities;
-using InventoryManager.Domain.Enums;
-
 namespace InventoryManager.Application.Mapping;
 
-public record MovementOutput(
-    string Id,
-    string ProductId,
-    string AccountId,
-    string Type,
-    int Quantity,
-    string? Notes,
-    DateTime CreatedAt,
-    int PreviousBalance,
-    int ResultingBalance);
+using InventoryManager.CrossCutting.Outputs;
+using InventoryManager.Domain.Entities;
+using InventoryManager.Domain.Enums;
 
 public static class StockMovementMapper
 {

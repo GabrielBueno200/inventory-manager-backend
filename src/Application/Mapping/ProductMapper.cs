@@ -1,17 +1,7 @@
-
-using InventoryManager.Domain.Entities;
-
 namespace InventoryManager.Application.Mapping;
 
-public record ProductOutput(
-    string Id,
-    string Name,
-    string? Description,
-    string? ImageUrl,
-    int Quantity,
-    IEnumerable<string> AccountIds,
-    DateTime? LastEntryAt,
-    DateTime? LastExitAt);
+using InventoryManager.CrossCutting.Outputs;
+using InventoryManager.Domain.Entities;
 
 public static class ProductMapper
 {

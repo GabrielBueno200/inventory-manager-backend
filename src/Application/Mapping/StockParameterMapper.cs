@@ -1,9 +1,7 @@
-
-using InventoryManager.Domain.Entities;
-
 namespace InventoryManager.Application.Mapping;
 
-public record ParameterOutput(string Id, string Name, int Value, string Color);
+using InventoryManager.CrossCutting.Outputs;
+using InventoryManager.Domain.Entities;
 
 public static class StockParameterMapper
 {

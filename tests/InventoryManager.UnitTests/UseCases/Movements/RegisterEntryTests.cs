@@ -3,7 +3,6 @@ using FluentValidation;
 using InventoryManager.Application.UseCases.Movements.RegisterEntry;
 using InventoryManager.CrossCutting.Abstractions;
 using InventoryManager.Domain.Entities;
-using InventoryManager.Domain.Enums;
 using InventoryManager.UnitTests.Fakes;
 
 namespace InventoryManager.UnitTests.UseCases.Movements;
